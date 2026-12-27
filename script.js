@@ -286,6 +286,7 @@ function procesarPagoStripe(packageName) {
         fecha: new Date().toISOString()
     };
     localStorage.setItem('temp_nova_order', JSON.stringify(datosPedido));
+    guardarCopiaPedido(JSON.stringify(datosPedido), 7200);
 
     // Redirigimos al enlace de pago real de Stripe
     const btn = document.getElementById('btn-proceder-pago');
@@ -531,7 +532,7 @@ window.addEventListener('DOMContentLoaded', async () => {
         const overlay = document.getElementById('processingOverlay');
         if(overlay) overlay.style.display = 'flex';
 
-        const datosGuardados = localStorage.getItem('temp_nova_order');
+        const datosGuardados = localStorage.getItem('temp_nova_order') || leerCopiaPedido();
         const transaccionId = "pi_" + Math.random().toString(36).substr(2, 14);
         
         if (datosGuardados) {
@@ -540,6 +541,7 @@ window.addEventListener('DOMContentLoaded', async () => {
             await guardarRegistroEnBD(pedido, transaccionId);
             
             localStorage.removeItem('temp_nova_order');
+            guardarCopiaPedido('', 0);
             window.history.replaceState({}, document.title, window.location.pathname);
             
         } else {
@@ -623,3 +625,14 @@ window.addEventListener('DOMContentLoaded', () => {
     document.querySelector('.hero-section .cta-button')
         ?.addEventListener('click', () => medir('clic_personalizar'));
 });
+
+// Copia del pedido en una cookie: sirve aunque se vuelva de Stripe
+// a novaregistry.net habiendo empezado en www.novaregistry.net (o al revés)
+function guardarCopiaPedido(valor, segundos) {
+    const dominio = location.hostname.endsWith('novaregistry.net') ? '; domain=novaregistry.net' : '';
+    document.cookie = 'nova_order=' + encodeURIComponent(valor) + '; max-age=' + segundos + '; path=/; SameSite=Lax' + dominio;
+}
+function leerCopiaPedido() {
+    const c = document.cookie.split('; ').find(x => x.startsWith('nova_order='));
+    return c ? decodeURIComponent(c.slice(11)) : null;
+}
