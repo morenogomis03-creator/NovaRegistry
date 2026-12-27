@@ -2,23 +2,23 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <title>NovaRegistry | Registro Internacional de Estrellas</title>
-    <meta name="description" content="Inmortaliza tu legado. Registra una estrella oficial a tu nombre, obtén las coordenadas astrométricas exactas y recíbelo en formato físico o digital.">
+    <title>NovaRegistry | Regala una estrella con su nombre</title>
+    <meta name="description" content="Regala un certificado personalizado con el nombre de quien quieras. Registro simbólico. En PDF al momento desde 20 €.">
     <meta name="keywords" content="comprar estrella, registrar estrella, regalo estrella, NovaRegistry, certificado estelar, regalo original">
     <meta name="author" content="NovaRegistry">
     
     <meta property="og:type" content="website">
-    <meta property="og:title" content="NovaRegistry | Bautiza una Estrella Oficial">
-    <meta property="og:description" content="El regalo más exclusivo del universo. Registra un cuerpo celeste, obtén sus coordenadas y rastréalo en el cielo nocturno con nuestra IA.">
-    <meta property="og:image" content="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&q=80&w=1200">
+    <meta property="og:title" content="NovaRegistry | Regala una estrella con su nombre">
+    <meta property="og:description" content="Regala un certificado personalizado con el nombre de quien quieras. Registro simbólico. En PDF al momento desde 20 €.">
+    <meta property="og:image" content="https://novaregistry.net/hero.jpg">
     <meta property="og:url" content="https://www.novaregistry.net">
     <meta property="og:site_name" content="NovaRegistry">
     
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="NovaRegistry | Bautiza una Estrella Oficial">
-    <meta name="twitter:description" content="Inmortaliza tu legado. Registra una estrella oficial a tu nombre y obtén las coordenadas exactas.">
+    <meta name="twitter:title" content="NovaRegistry | Regala una estrella con su nombre">
+    <meta name="twitter:description" content="Regala un certificado personalizado con el nombre de quien quieras. Registro simbólico. En PDF al momento desde 20 €.">
     <meta name="twitter:image" content="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&q=80&w=1200">
 
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='%23d4af37' d='M256 0l54.8 153.2L464 168.5l-117.4 101 36.4 150-127-75.5-127 75.5 36.4-150L48 168.5l153.2-15.3L256 0z'/></svg>">
@@ -29,198 +29,140 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-        @media screen and (max-width: 768px) {
-            .hero-section {
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                min-height: 100dvh; 
-                padding: 15px;
-                box-sizing: border-box;
-                text-align: center;
-                overflow: hidden;
-            }
-            .hero-section h1 {
-                font-size: 28px !important;
-                margin-bottom: 10px;
-                line-height: 1.1;
-            }
-            .hero-section p {
-                font-size: 14px;
-                margin-bottom: 15px;
-            }
-            .hero-section .cta-button {
-                display: block;
-                width: 100%;
-                padding: 12px 0;
-                margin: 10px 0 15px 0;
-                text-align: center;
-            }
-            .hero-image-wrapper img {
-                max-height: 40vh; 
-                width: auto;
-                max-width: 100%;
-                object-fit: contain;
-                border-radius: 8px;
-            }
-            .trust-triggers {
-                display: flex;
-                justify-content: space-around;
-                width: 100%;
-                font-size: 10px;
-                margin-top: 5px;
-            }
-        }
-    </style>
+#home .wrap{max-width:440px;margin:0 auto;padding:24px 18px;text-align:center}
+#home h1{font-size:2.1rem;line-height:1.15;margin:8px 0 12px;color:#fff}
+#home h2{font-size:1.25rem;margin:26px 0 14px;color:#fff}
+#home p{line-height:1.5}
+.kicker{color:#e8c766;font-size:.8rem;letter-spacing:2px;text-transform:uppercase}
+.buy{display:block;width:100%;min-height:54px;margin-top:14px;border:0;border-radius:12px;background:linear-gradient(90deg,#e8c766,#c99a2e);color:#14100a;font:600 1.05rem Montserrat,sans-serif;cursor:pointer}
+.buy:active{transform:scale(.98)}
+.mini,.cap{font-size:.75rem;color:#9aa;margin:8px 0}
+#home .hero-image{width:100%;max-width:300px;height:auto;border-radius:14px;margin-top:16px}
+#inputStarName{width:100%;box-sizing:border-box;padding:16px;font-size:1.2rem;text-align:center;border-radius:12px;border:2px solid #c99a2e;background:#0d1220;color:#fff}
+.preview{margin-top:14px;padding:20px;background:#faf7ee;color:#222;border:6px double #9b7b2f;border-radius:6px;font-family:Georgia,serif}
+.preview strong{display:block;font-size:1.7rem;overflow-wrap:anywhere}
+.preview span{color:#c99a2e;font-size:1.6rem}
+#home .pack-card{display:block;position:relative;margin:0 0 20px;padding:24px 18px 18px;background:#0d1220!important;border:1px solid #27324d;border-radius:16px;transform:none!important;overflow:visible}
+#home .pack-card.premium{border:2px solid #e8c766}
+.badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#e8c766;color:#14100a;border-radius:20px;padding:4px 14px;font-size:.75rem;font-weight:600}
+.tag{color:#e8c766;font-size:.85rem;margin:2px 0 12px}
+.pic{width:100%;height:200px;object-fit:contain;border-radius:10px}
+#home .pack-card ul{list-style:none;padding:0;text-align:left;line-height:1.9;font-size:.92rem}
+#home .pack-card li::before{content:"✓ ";color:#e8c766}
+.steps{text-align:left;line-height:1.6}
+#home details{text-align:left;border-bottom:1px solid #27324d;padding:12px 0}
+#home.active ~ #firmamento{display:none}
+body{background:radial-gradient(1px 1px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 70% 60%,#fff6,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#e8c766aa,transparent),linear-gradient(#070a18,#02040a);background-size:220px 220px,310px 310px,270px 270px,auto}
+#home h1,#home h2,.sky h2{font-family:'Cormorant Garamond',serif;font-weight:700;background:linear-gradient(100deg,#fff3c4,#d4af37 45%,#fff3c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+#home h1{font-size:2.5rem}
+#home h2{font-size:1.7rem}
+#home h2::after,.sky h2::after{content:"— ✦ —";display:block;font-size:.9rem;color:#c99a2e;-webkit-text-fill-color:#c99a2e}
+.buy{box-shadow:0 8px 28px #d4af3755;background:linear-gradient(100deg,#f6e3a1,#c99a2e 55%,#f6e3a1);letter-spacing:.5px}
+#home .hero-image{border:1px solid #d4af3788;box-shadow:0 0 50px #d4af3733}
+#home .pack-card{background:linear-gradient(165deg,#141b33,#080b16)!important;border-color:#d4af3766;box-shadow:inset 0 0 0 5px #080b16,inset 0 0 0 6px #d4af3733,0 14px 34px #0008}
+#home .pack-card.premium{box-shadow:inset 0 0 0 5px #0b0e1a,inset 0 0 0 6px #d4af3755,0 0 40px #d4af3744}
+#home .pack-title{font-size:1.4rem;color:#f6e3a1}
+.tag{font:italic 1.15rem 'Cormorant Garamond',serif}
+#home .pack-card li::before{content:"✦ "}
+.sky{max-width:440px;margin:0 auto;padding:30px 18px;text-align:center;line-height:1.6}
+.sky input{width:100%;box-sizing:border-box;padding:16px;font-size:1.2rem;text-align:center;border-radius:12px;border:2px solid #c99a2e;background:#0d1220;color:#fff;margin-bottom:0}
+.sky .result{margin-top:20px;padding:22px 16px;border:1px solid #d4af3788;border-radius:16px;background:#0d1220}
+.sky .big{font:700 2rem 'Cormorant Garamond',serif;color:#f6e3a1}
+#como-funciona a{color:#e8c766}
+</style>
 
     <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth-compat.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
 <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "xugrxr21v3");
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    // Clarity solo se carga si el visitante acepta las cookies
+    function cargarClarity() {
+        const t = document.createElement('script');
+        t.async = true; t.src = 'https://www.clarity.ms/tag/xugrxr21v3';
+        document.head.appendChild(t);
+    }
+    try { if (localStorage.getItem('cookiesAccepted') === 'true') cargarClarity(); } catch (e) {}
 </script>
 
 
 
     
+<style>
+/* Luces */
+button{position:relative;-webkit-tap-highlight-color:transparent}
+.buy{animation:latido 2.6s infinite}
+@keyframes latido{50%{box-shadow:0 0 32px 6px #f6e3a166}}
+button:active{filter:brightness(1.3);box-shadow:0 0 40px 10px #f6e3a1aa!important}
+.chispa{position:fixed;width:8px;height:8px;border-radius:50%;background:#fff3c4;box-shadow:0 0 12px 4px #e8c766;pointer-events:none;z-index:100000;animation:chispa .7s ease-out forwards}
+@keyframes chispa{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+.preview{transition:box-shadow .4s}
+.preview.on{box-shadow:0 0 35px 8px #e8c76688}
+#home .pack-card{transition:box-shadow .3s,border-color .3s}
+#home .pack-card:active{border-color:#fff3c4!important;box-shadow:0 0 45px #e8c766aa}
+@media (prefers-reduced-motion:reduce){.buy{animation:none}.chispa{display:none}}
+</style>
+<style>
+@media (min-width:900px){
+#home #crear{max-width:1080px;display:grid;grid-template-columns:repeat(3,1fr);gap:0 22px;align-items:start}
+#crear>h2,#crear>input,#crear>.preview{grid-column:1/-1;width:100%;max-width:440px;justify-self:center}
+}
+</style>
 </head>
 <body>
     <nav>
-        <div class="logo" onclick="handleLogoClick()"><i class="fa-solid fa-star"></i> NovaRegistry</div>
+        <div class="logo" onclick="showSection('home')"><i class="fa-solid fa-star"></i> NovaRegistry</div>
         <button class="mobile-menu-btn" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
         <ul class="nav-links">
             <li><a href="#" id="link-home" class="active-link" onclick="showSection('home')">Inicio</a></li>
             <li style="display: none;"><a href="#" id="link-firm" onclick="showSection('firmamento')"></a></li>
-            <li><a href="#" id="link-mystar" class="btn-gold-outline" onclick="showSection('mystar')"><i class="fa-solid fa-search"></i> Verificar Título</a></li>
-            <li><a href="#" id="link-ia" class="btn-ai-outline" onclick="showSection('ia-locator')"><i class="fa-solid fa-microchip"></i> IA Tracker</a></li>
-            <li id="nav-admin" style="display:none;"><a href="#" id="link-admin" class="btn-ai-outline" onclick="loadAdminDashboard()" style="border-color: #ff3366; color: #ff3366 !important;"><i class="fa-solid fa-gear"></i> Admin</a></li>
+            <li><a href="#" id="link-mystar" class="btn-gold-outline" onclick="showSection('mystar')"><i class="fa-solid fa-search"></i> Mi certificado</a></li>
+            <li><a href="#" id="link-ia" class="btn-ai-outline" onclick="showSection('ia-locator')"><i class="fa-solid fa-star"></i> Localizador Estelar</a></li>
         </ul>
     </nav>
 
     <main>
-        <section id="home" class="active hero-section">
-            <div class="hero-container">
-                <div class="hero-content">
-                    <span class="hero-badge">El regalo perfecto</span>
-                    <h1>Inmortaliza un nombre en el cosmos</h1>
-                    <p>Registra una estrella real con un certificado oficial personalizado de alta calidad. Un detalle inolvidable y eterno.</p>
-                    
-                    <button class="cta-button" style="border: none; cursor: pointer;" onclick="ejecutarRegistro()">Personalizar mi estrella</button>
-                    
-                    <div class="trust-triggers">
-                        <div class="trigger-item">
-                            <span class="trigger-icon" style="color: #28a745;"><i class="fa-solid fa-shield-halved"></i></span>
-                            <span class="trigger-text">Pago Seguro</span>
-                        </div>
-                        <div class="trigger-item">
-                            <span class="trigger-icon" style="color: #c5a059;"><i class="fa-solid fa-bolt"></i></span>
-                            <span class="trigger-text">Envío Digital Inmediato / Físico 24-48h</span>
-                        </div>
-                        <div class="trigger-item">
-                            <span class="trigger-icon" style="color: #a0aec0;"><i class="fa-solid fa-certificate"></i></span>
-                            <span class="trigger-text">Registro Oficial</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="hero-image-wrapper">
-                    <img src="hero.jpg" alt="Certificado oficial NovaRegistry enmarcado" class="hero-image">
-                </div>
-            </div>
-        </section>
-        
-        <section id="firmamento">
-            <div class="registry-layout">
-                <canvas id="skyCanvas"></canvas>
-                
-                <div class="registry-content">
-                    <h3 class="serif">Buscador Astrométrico</h3>
-                    <p style="margin-bottom: 30px; font-size: 0.9rem;">Introduzca el nombre del legado que desea inscribir en el firmamento.</p>
-                    
-                    <div class="name-input-group" style="margin-bottom: 15px;">
-                        <label>Nombre a Registrar</label>
-                        <input type="text" id="inputStarName" placeholder="Ej: Mi Legado Eterno" autocomplete="off">
-                    </div>
-
-                    <button id="btn-buscar-estrella" class="btn-solid" style="margin-bottom: 30px; padding: 12px; font-size: 0.85rem;"><i class="fa-solid fa-satellite-dish"></i> Buscar Coordenadas Disponibles</button>
-                    
-                    <div id="loader-estrella" style="display: none; text-align: center; margin-bottom: 30px;">
-                        <div class="spinner" style="margin: 0 auto 15px auto; width: 40px; height: 40px;"></div>
-                        <p style="color: var(--accent-blue); font-weight: bold; font-family: 'Space Mono', monospace; font-size: 0.9rem;">
-                            🌌 Calibrando coordenadas en la bóveda celeste...
-                        </p>
-                    </div>
-                <!-- Banner de urgencia (Paso 4) - Ahora oculto por defecto -->
-<div id="banner-urgencia" class="urgency-banner" style="display: none; background-color: #fff3cd; color: #856404; padding: 10px; border-radius: 5px; margin-bottom: 30px; text-align: center; font-size: 0.9em; border-left: 4px solid #ffeeba;">
-    ⏳ <strong>Coordenadas aseguradas:</strong> Tu estrella está bloqueada y reservada temporalmente durante <strong>10:00 minutos</strong>.
+        <section id="home" class="active">
+<div class="wrap hero">
+<p class="kicker">El regalo que lleva su nombre</p>
+<h1>Ponle su nombre a una estrella</h1>
+<p>Un certificado personalizado para emocionar. Listo en PDF desde <b>20 €</b>.</p>
+<button class="buy" onclick="ejecutarRegistro()">Crear mi regalo</button>
+<p class="mini">Pago seguro con Stripe · Registro simbólico</p>
+<img class="hero-image" src="hero.jpg" alt="Ejemplo de certificado enmarcado" width="893" height="1600">
+<p class="cap">Ambientación de ejemplo. Marco y decoración no incluidos.</p>
 </div>
 
-                    <div class="packages-grid" id="seccion-precios">
-                        <!-- 1. Estrella Digital -->
-                        <div class="pack-card">
-                            <div class="pack-icon"><i class="fa-solid fa-cloud-moon"></i></div>
-                            <div class="pack-title">Estrella Digital</div>
-                            <div class="pack-price">20.00 €</div>
-                            <ul class="pack-features">
-                                <li><i class="fa-solid fa-database"></i> <strong>Soberanía Digital:</strong> Inscripción inmediata en el Archivo Estelar.</li>
-                                <li><i class="fa-solid fa-file-pdf"></i> <strong>Título de Propiedad:</strong> Certificado digital en ultra alta resolución (PDF).</li>
-                                <li><i class="fa-solid fa-satellite-dish"></i> <strong>Rastreador IA:</strong> Acceso ilimitado al radar satelital para localizarla en el cielo.</li>
-                            </ul>
-                            <button class="btn-solid" onclick="openPayment('Estrella Digital')">Reclamar mi Estrella</button>
-                        </div>
-                        
-                        <!-- 2. Paquete Físico Premium -->
-                        <div class="pack-card premium">
-                            <div class="etiqueta-popular">El Más Elegido</div>
-                            <div class="pack-icon"><i class="fa-solid fa-scroll"></i></div>
-                            <div class="pack-title">Paquete Físico Premium</div>
-                            <div class="pack-price">40.00 €</div>
-                            <ul class="pack-features">
-                                <li style="border-bottom: 1px solid rgba(255, 255, 255, 0.15); padding-bottom: 10px; margin-bottom: 10px;">
-                                    <i class="fa-solid fa-plus" style="color: var(--gold-main);"></i> <strong>Todo lo incluido en Estrella Digital, y además:</strong>
-                                </li>
-                                <li><i class="fa-solid fa-scroll"></i> <strong>El Legado en tus Manos:</strong> Certificado impreso en papel pergamino de alto gramaje.</li>
-                                <li><i class="fa-solid fa-folder-open"></i> <strong>Presentación de Gala:</strong> Carpeta corporativa elegante para regalar.</li>
-                                <li><i class="fa-solid fa-truck-fast"></i> <strong>Logística Premium:</strong> Envío físico asegurado a tu domicilio.</li>
-                            </ul>
-                            <!-- Imagen demostrativa del Paquete de 40€ (Paso 3) -->
-<div class="product-mockup" style="margin: 20px 0;">
-    <img src="certificado-premium.jpg" alt="Certificado NovaRegistry Premium" style="max-width: 100%; border-radius: 6px; box-shadow: 0 5px 15px rgba(0,0,0,0.15);">
-    <p style="font-size: 0.8em; color: #777; margin-top: 8px; font-style: italic;">*Acabado premium físico que recibirás en casa.</p>
+<div class="wrap" id="crear">
+<h2>1. Escribe su nombre</h2>
+<input type="text" id="inputStarName" placeholder="Ej: Marta" maxlength="30" autocomplete="off">
+<div class="preview"><small>NOVAREGISTRY · CERTIFICADO</small><p>Esta estrella queda dedicada a</p><strong id="prevName">Su nombre</strong><span>★</span></div>
+<h2>2. Elige tu regalo</h2>
+<article class="pack-card ">
+<div class="pack-title">Certificado Digital</div><p class="tag">Para regalar hoy mismo</p><img class="pic" style="height:auto" src="pack-digital.jpg" alt="Certificado digital en el móvil" width="900" height="1200" loading="lazy"><p class="cap">Imagen orientativa. Recibes el certificado en PDF; los dispositivos no están incluidos.</p>
+<ul><li>PDF con el nombre que elijas</li><li>Descarga al momento de pagar</li><li>Código NOVA para volver a verlo</li></ul>
+<button class="buy" onclick="openPayment('Estrella Digital')">Elegir · 20 €</button></article>
+<article class="pack-card premium"><span class="badge">★ Recomendado para regalar</span>
+<div class="pack-title">Certificado Impreso</div><p class="tag">Para entregar en mano</p><img class="pic" src="certificado-premium.jpg" alt="Certificado impreso" width="1086" height="1448" loading="lazy"><p class="cap">El marco no está incluido</p>
+<ul><li>Todo lo del Digital</li><li>Impreso en papel pergamino</li><li>Carpeta para regalar</li><li>Envío a domicilio</li></ul>
+<button class="buy" onclick="openPayment('Paquete Físico Premium')">Elegir · 40 €</button></article>
+<article class="pack-card ">
+<div class="pack-title">Impreso + Cristal</div><p class="tag">Un recuerdo para siempre</p><img class="pic" style="height:auto" src="pack-vip.jpg" alt="Estrella grabada en cristal" width="900" height="1200" loading="lazy"><p class="cap">Imagen orientativa. El marco y el móvil no están incluidos.</p>
+<ul><li>Todo lo del Impreso</li><li>Estrella de cristal grabada en 3D</li><li>Nombre grabado en el interior</li><li>Prioridad de envío</li></ul>
+<button class="buy" onclick="openPayment('Pack Supernova VIP')">Elegir · 60 €</button></article>
 </div>
-                            <button class="btn-solid btn-gold" onclick="openPayment('Paquete Físico Premium')">Seleccionar Paquete Físico</button>
-                        </div>
-                        
-                        <!-- 3. Pack Supernova VIP -->
-                        <div class="pack-card">
-                            <div class="pack-icon"><i class="fa-solid fa-gem"></i></div>
-                            <div class="pack-title">Pack Supernova VIP</div>
-                            <div class="pack-price">60.00 €</div>
-                            <ul class="pack-features">
-                                <li style="border-bottom: 1px solid rgba(255, 255, 255, 0.15); padding-bottom: 10px; margin-bottom: 10px;">
-                                    <i class="fa-solid fa-plus" style="color: var(--accent-blue);"></i> <strong>Todo lo del Paquete Premium, y además:</strong>
-                                </li>
-                                <li><i class="fa-solid fa-cube"></i> <strong>Trofeo Estelar:</strong> Exclusiva estrella de cristal óptico sólido, grabada con tecnología láser 3D.</li>
-                                <li><i class="fa-solid fa-crosshairs"></i> <strong>Coordenadas Inmortales:</strong> Nombre y ubicación astrométrica tallados en el interior del cristal.</li>
-                                <li><i class="fa-solid fa-bolt"></i> <strong>Servicio Prioritario:</strong> Asignación exprés en los servidores y prioridad de envío.</li>
-                            </ul>
-                            <button class="btn-solid" onclick="openPayment('Pack Supernova VIP')">Comprar Pack VIP</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-</div>
-    </section>
 
-    <!-- 5. PRUEBA SOCIAL (Clientes Satisfechos) -->
+<div class="wrap" id="como-funciona">
+<h2>Así de fácil</h2>
+<ol class="steps"><li><b>Escribe el nombre</b> y míralo en el certificado.</li><li><b>Elige tu pack</b> y paga con tarjeta.</li><li><b>Recibe tu certificado</b> en pantalla y en PDF. Si es físico, también en casa.</li></ol>
+<p><a href="#" onclick="showSection('ia-locator');return false">✦ Ya tengo mi código: abrir el Localizador Estelar</a></p>
+</div>
+</section>
+
+<section id="firmamento"><canvas id="skyCanvas" hidden></canvas></section>
+
+<!-- 5. PRUEBA SOCIAL (Clientes Satisfechos) -->
     <section class="social-proof" style="padding: 40px 20px; text-align: center; background-color: #0b0c10; border-top: 1px solid #1f2833; margin-top: 40px;">
         <h3 style="margin-bottom: 30px; font-size: 1.8em; color: #fff;">Más de 500 legados inmortalizados</h3>
         <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;">
@@ -251,7 +193,7 @@
         <section id="mystar">
             <div id="loginStar">
                 <div class="section-header">
-                    <h2>Base de Datos Oficial</h2>
+                    <h2>Consulta tu certificado</h2>
                     <p>Introduzca su código de folio (NOVA-XXXXX) para recuperar la titularidad de su estrella y visualizar la carta astrométrica conectada al satélite.</p>
                 </div>
                 <div class="search-box">
@@ -267,13 +209,13 @@
                             <div class="cert-header">
                                 <div class="cert-agency">NovaRegistry<br><span style="font-size: clamp(0.5rem, 2vw, 0.6rem); color: #555; letter-spacing: 1px;">International Celestial Archives</span></div>
                                 <div class="cert-reg">
-                                    REGISTRO OFICIAL: <strong id="certId">--</strong><br>
+                                    REGISTRO: <strong id="certId">--</strong><br>
                                     CATÁLOGO CIENTÍFICO: <strong id="certOfficialCodeTop">--</strong><br>
                                     FECHA: <strong id="certDate">--</strong>
                                 </div>
                             </div>
-                            <div class="cert-title-main">Star Deed</div>
-                            <p class="cert-body-text">A quien corresponda, por el presente documento oficial y ante la autoridad de nuestro registro privado internacional, se certifica y decreta que el cuerpo celeste catalogado astrométricamente en las coordenadas detalladas, queda irrevocablemente bautizado y registrado a perpetuidad bajo el nombre único de:</p>
+                            <div class="cert-title-main">Certificado Estelar</div>
+                            <p class="cert-body-text">Este certificado simbólico, guardado en el registro privado de NovaRegistry, dedica la estrella de las coordenadas detalladas al nombre de:</p>
                             <div class="cert-star-name" id="certName">--</div>
                             <div class="cert-lore-section" id="certLore">--</div>
                             
@@ -314,40 +256,17 @@
         </section>
 
         <section id="ia-locator">
-            <div class="section-header">
-                <h2>Rastreador <span style="color: var(--accent-blue);">Satelital IA</span></h2>
-                <p>Introduzca el código de su estrella. Nuestro modelo de Inteligencia Artificial analizará las coordenadas y generará una guía práctica para que encuentre su estrella fácilmente en el cielo nocturno.</p>
-            </div>
-            
-            <div class="ai-terminal">
-                <div class="ai-header">
-                    <i class="fa-solid fa-satellite-dish"></i>
-                    <span>NOVATRACK-AI // TELEMETRÍA EN VIVO</span>
-                </div>
-                <div class="ai-body">
-                    <div style="display: flex; gap: 10px;">
-                        <input type="text" id="aiInput" placeholder="Introduce Código (Ej: NOVA-12345)" style="margin-bottom: 0;">
-                        <button class="btn-solid" style="width: auto; padding: 0 25px;" onclick="triggerAILocator()"><i class="fa-solid fa-radar"></i> Rastrear</button>
-                    </div>
-                    <div class="ai-output-area" id="aiOutput">
-                        <span style="color: var(--text-muted);">> Esperando entrada de coordenadas astrométricas...</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+<div class="sky">
+<p class="kicker">✦ Tu cielo ✦</p>
+<h2>Localizador Estelar</h2>
+<p>Escribe tu código y te decimos hacia dónde mirar.</p>
+<input type="text" id="aiInput" placeholder="NOVA-12345" autocapitalize="characters" autocomplete="off">
+<button class="buy" onclick="triggerAILocator()">Ver mi estrella ✦</button>
+<div id="aiOutput" aria-live="polite"></div>
+<p class="mini">Orientación simbólica basada en las coordenadas de tu certificado.</p>
+</div>
+</section>
 
-        <section id="admin-panel">
-            <div class="section-header">
-                <h2>Panel de <span style="color: var(--gold-main);">Control</span></h2>
-                <p>Gestión de Pedidos, Envíos y Base de Datos (Acceso Restringido)</p>
-            </div>
-            <div class="admin-table-container">
-                <table class="admin-table">
-                    <thead><tr><th>Fecha</th><th>Folio NOVA</th><th>Importe Pago</th><th>ID Transacción Stripe</th><th>Cliente</th><th>Estrella Asignada</th><th>Logística / Envío</th></tr></thead>
-                    <tbody id="adminTableBody"></tbody>
-                </table>
-            </div>
-        </section>
     </main>
 
     <footer>
@@ -369,25 +288,26 @@
             Utilizamos cookies propias y de terceros para asegurar el funcionamiento de la pasarela de pago segura (Stripe), analizar el tráfico y ofrecerle nuestra plataforma de registro estelar. Al hacer clic en "Aceptar", consiente su uso según nuestra <a href="#" onclick="openLegalModal('Política de Privacidad')">Política de Privacidad</a>.
         </div>
         <div class="cookie-buttons">
-            <button class="btn-solid" style="padding: 10px 20px; border-radius: 4px; width: auto;" onclick="acceptCookies()">Aceptar Cookies</button>
+            <button class="btn-solid" style="padding: 10px 20px; border-radius: 4px; width: auto;" onclick="acceptCookies()">Aceptar</button>
+            <button class="btn-solid" style="padding: 10px 20px; border-radius: 4px; width: auto;" onclick="rejectCookies()">Rechazar</button>
         </div>
     </div>
 
     <div id="paymentModal" class="modal-overlay">
         <div class="modal-box">
             <button class="close-btn" onclick="document.getElementById('paymentModal').style.display='none'"><i class="fa-solid fa-xmark"></i></button>
-            <div class="modal-header"><h3 class="serif">Pasarela de Adjudicación</h3></div>
+            <div class="modal-header"><h3 class="serif">Último paso</h3></div>
             <div class="payment-desc" id="checkoutDesc" style="color: #aaa; margin-bottom: 5px;">-</div>
             
             <div id="shipping-form" style="display:none; text-align:left; margin-bottom: 10px; background: rgba(255,255,255,0.02); padding: 15px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
                 <h4 style="color: var(--gold-main); margin-bottom: 15px; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; letter-spacing: 1px;"><i class="fa-solid fa-truck-fast"></i> Datos de Envío Físico</h4>
-                <input type="text" id="shipName" placeholder="Nombre completo" style="padding: 12px; margin-bottom: 10px; font-size: 14px;">
-                <input type="text" id="shipAddress" placeholder="Dirección postal completa" style="padding: 12px; margin-bottom: 10px; font-size: 14px;">
+                <input type="text" id="shipName" autocomplete="name" placeholder="Nombre completo" style="padding: 12px; margin-bottom: 10px; font-size: 14px;">
+                <input type="text" id="shipAddress" autocomplete="street-address" placeholder="Dirección postal completa" style="padding: 12px; margin-bottom: 10px; font-size: 14px;">
                 <div style="display: flex; gap: 10px; margin-bottom: 10px;">
-                    <input type="text" id="shipCity" placeholder="Ciudad / Provincia" style="padding: 12px; margin-bottom: 0; font-size: 14px;">
-                    <input type="text" id="shipZip" placeholder="Cód. Postal" style="padding: 12px; margin-bottom: 0; font-size: 14px;">
+                    <input type="text" id="shipCity" autocomplete="address-level2" placeholder="Ciudad / Provincia" style="padding: 12px; margin-bottom: 0; font-size: 14px;">
+                    <input type="text" id="shipZip" autocomplete="postal-code" placeholder="Cód. Postal" style="padding: 12px; margin-bottom: 0; font-size: 14px;">
                 </div>
-                <input type="text" id="shipPhone" placeholder="Teléfono de contacto" style="padding: 12px; margin-bottom: 0; font-size: 14px;">
+                <input type="text" id="shipPhone" autocomplete="tel" placeholder="Teléfono de contacto" style="padding: 12px; margin-bottom: 0; font-size: 14px;">
             </div>
 
             <div style="margin-bottom: 20px; text-align: left; font-size: 0.8rem; background: rgba(0,0,0,0.5); padding: 10px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.05);">
@@ -433,14 +353,47 @@
 
     <div id="toast-notificacion"></div>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=5"></script>
     
     <script>
-    function ejecutarRegistro() {
-        if (typeof showSection === 'function') {
-            showSection('firmamento');
-        }
+function ejecutarRegistro() {
+    showSection('home');
+    document.getElementById('crear').scrollIntoView({ behavior: 'smooth' });
+}
+document.getElementById('inputStarName').addEventListener('input', e => {
+    document.getElementById('prevName').textContent = e.target.value.trim() || 'Su nombre';
+});
+</script>
+<script>
+// Chispas al tocar cualquier botón
+document.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const r = b.getBoundingClientRect();
+    const x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2;
+    for (let i = 0; i < 12; i++) {
+        const s = document.createElement('span');
+        s.className = 'chispa';
+        s.style.left = x + 'px'; s.style.top = y + 'px';
+        s.style.setProperty('--x', Math.cos(i * Math.PI / 6) * 70 + 'px');
+        s.style.setProperty('--y', Math.sin(i * Math.PI / 6) * 70 + 'px');
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 700);
     }
-    </script>
+}, true);
+// El nombre aparece en el certificado y en los botones
+const campo = document.getElementById('inputStarName');
+const botones = [...document.querySelectorAll('.pack-card .buy')];
+const precios = [20, 40, 60];
+campo.addEventListener('input', () => {
+    const n = campo.value.trim();
+    document.querySelector('.preview').classList.toggle('on', !!n);
+    botones.forEach((b, i) => b.textContent = n ? `Regalar a ${n} · ${precios[i]} €` : `Elegir · ${precios[i]} €`);
+});
+campo.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { campo.blur(); document.querySelector('.pack-card').scrollIntoView({ behavior: 'smooth' }); }
+});
+campo.setAttribute('enterkeyhint', 'next');
+</script>
 </body>
 </html>

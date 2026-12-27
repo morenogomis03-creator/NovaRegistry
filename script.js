@@ -12,11 +12,12 @@ document.addEventListener("DOMContentLoaded", () => {
             const inputNombre = document.getElementById('nombre-estrella') || document.getElementById('inputStarName'); 
             
             if(inputNombre && inputNombre.value.trim() === '') {
-                alert('Por favor, introduce el nombre del legado astronómico antes de continuar.');
+                pedirNombre();
                 return;
             }
 
             e.preventDefault(); 
+            medir('buscar_coordenadas');
 
             const loader = document.getElementById('loader-estrella');
             if(loader) {
@@ -30,60 +31,42 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }
-
-    // 3. FASE 1: PRUEBA SOCIAL (Notificaciones rotativas)
-    const comprasRecientes = [
-        "Estrella 'María y Juan' registrada (Hace 2h)",
-        "Paquete Físico Premium asignado a 'Madrid' (Hace 12h)",
-        "Estrella 'Legado Familiar' registrada (Hace 5h)",
-        "Pack Supernova VIP reservado (Hace 1h)",
-        "Estrella 'Abuelo Antonio' registrada (Hace 20 min)",
-        "Paquete Físico Premium asignado a 'Valencia' (Hace 3h)"
-    ];
-
-    const toast = document.getElementById('toast-notificacion');
-
-    function mostrarNotificacion() {
-        if(!toast) return;
-        const aleatorio = Math.floor(Math.random() * comprasRecientes.length);
-        toast.innerHTML = `<strong>🌟 Nuevo Registro:</strong><br>${comprasRecientes[aleatorio]}`;
-        
-        toast.classList.add('mostrar');
-        
-        setTimeout(() => {
-            toast.classList.remove('mostrar');
-        }, 4500);
-    }
-
-    if(toast) {
-        setTimeout(() => {
-            mostrarNotificacion();
-            setInterval(mostrarNotificacion, 28000);
-        }, 8000); 
-    }
 });
 
 function acceptCookies() {
     localStorage.setItem("cookiesAccepted", "true");
+    document.getElementById("cookieBanner").style.display = "none";
+    cargarClarity();
+}
+
+function rejectCookies() {
+    localStorage.setItem("cookiesAccepted", "false");
     document.getElementById("cookieBanner").style.display = "none";
 }
 
 const legalTexts = {
     'Aviso Legal': `
         <strong style="color: var(--gold-main);">1. Datos Identificativos</strong><br>
-        En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y Comercio Electrónico (LSSI-CE), le informamos que este sitio web es operado por TU NOMBRE/EMPRESA, con NIF/CIF TU_NIF, domicilio en TU_DIRECCIÓN. Contacto: TU_EMAIL.<br><br>
+        En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y Comercio Electrónico (LSSI-CE), le informamos que este sitio web es operado por Carlos Martínez Serrano, con NIF 25095321K, domicilio en calle Doctor Rodríguez Fornos, 21. Contacto: suport.novaregistry@gmail.com.<br><br>
         <strong style="color: var(--gold-main);">2. Naturaleza del Servicio</strong><br>
         NovaRegistry ofrece un servicio de archivo astrométrico de carácter conmemorativo. Los nombres asignados a los cuerpos celestes a través de nuestra plataforma se archivan en nuestra base de datos privada. Este servicio <strong>NO</strong> cuenta con reconocimiento oficial por parte de la Unión Astronómica Internacional (IAU).
+        <br><br>
+        <strong style="color: var(--gold-main);">3. Preguntas frecuentes</strong><br>
+        <b>¿Es un nombre oficial?</b> No. Es un regalo simbólico en nuestro registro privado.<br>
+        <b>¿Cuánto tarda?</b> El PDF, al momento. El envío físico, de 7 a 9 días laborables.<br>
+        <b>¿Puedo devolverlo?</b> Es un producto personalizado y no admite desistimiento. Si llega dañado o con errores, lo solucionamos.
     `,
     'Política de Privacidad': `
         <strong style="color: var(--gold-main);">1. Responsable del Tratamiento</strong><br>
-        En cumplimiento con el Reglamento (UE) 2016/679 (RGPD), le informamos que TU NOMBRE/EMPRESA es el responsable del tratamiento.<br><br>
+        En cumplimiento con el Reglamento (UE) 2016/679 (RGPD), le informamos que Carlos Martínez Serrano es el responsable del tratamiento. Tratamos los datos que facilitas (nombre elegido, datos de envío y contacto) para gestionar tu pedido. Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a suport.novaregistry@gmail.com, y reclamar ante la Agencia Española de Protección de Datos.<br><br>
         <strong style="color: var(--gold-main);">2. Cookies y Análisis</strong><br>
-        Utilizamos cookies de terceros (como Stripe) estrictamente necesarias para procesar pagos seguros en la plataforma.
+        Utilizamos cookies de terceros (como Stripe) estrictamente necesarias para procesar pagos seguros en la plataforma. Además, usamos Microsoft Clarity para analizar cómo se usa la web (clics, desplazamiento y grabaciones de sesión).
     `,
     'Términos y Condiciones': `
         <strong style="color: var(--gold-main);">1. Objeto y Desistimiento</strong><br>
-        De acuerdo con el artículo 103 de la Ley General para la Defensa de los Consumidores y Usuarios, el derecho de desistimiento <strong>NO es aplicable</strong> a bienes confeccionados conforme a las especificaciones del consumidor (artículos personalizados). No se admiten devoluciones una vez adjudicado el certificado.
+        De acuerdo con el artículo 103 de la Ley General para la Defensa de los Consumidores y Usuarios, el derecho de desistimiento <strong>NO es aplicable</strong> a bienes confeccionados conforme a las especificaciones del consumidor (artículos personalizados). No se admiten devoluciones ni cambios de opinión una vez realizado el pedido.<br><br>
+        <strong style="color: var(--gold-main);">2. Productos defectuosos o erróneos</strong><br>
+        Lo anterior no afecta a tu garantía legal. Si el producto llega dañado, defectuoso o no coincide con lo que pediste, escríbenos a suport.novaregistry@gmail.com y lo solucionaremos.
     `
 };
 
@@ -102,52 +85,14 @@ const firebaseConfig = {
     messagingSenderId: "428175556961",
     appId: "1:428175556961:web:2f227bdd521a8994b34520"
 };
-firebase.initializeApp(firebaseConfig);
-const db = firebase.firestore();
-const auth = firebase.auth();
-
-let isAdminActive = false;
-let adminClickCount = 0;
-let lastClickTime = 0;
-
-function handleLogoClick() {
-    showSection('home');
+// Si Firebase no carga, la compra debe seguir funcionando
+let db = null;
+try {
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.firestore();
+} catch (e) {
+    console.warn('Firebase no disponible', e);
 }
-
-function openAdminModal() {
-    if (document.getElementById('adminLogin')) return;
-    let adminModalHtml = `
-        <div id="adminLogin" style="position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:#111; padding:20px; border:1px solid gold; z-index:9999;">
-            <input type="email" id="admE" placeholder="Admin Email"><br><br>
-            <input type="password" id="admP" placeholder="Password"><br><br>
-            <button onclick="loginAdmin()">Entrar</button> <button onclick="document.getElementById('adminLogin').remove()">X</button>
-        </div>`;
-    document.body.insertAdjacentHTML('beforeend', adminModalHtml);
-}
-
-// Acceso secreto por URL: https://novaregistry.net/?panel=miclave2026
-window.addEventListener('DOMContentLoaded', () => {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('panel') === 'Peyche96') { // <-- Cambia 'miclave2026' por la palabra que quieras
-        openAdminModal();
-        // Borra el parámetro de la barra de direcciones al instante para no dejar rastro
-        window.history.replaceState({}, document.title, window.location.pathname);
-    }
-});
-
-function loginAdmin() {
-    let e = document.getElementById('admE').value;
-    let p = document.getElementById('admP').value;
-    auth.signInWithEmailAndPassword(e, p).then(() => {
-        isAdminActive = true;
-        alert("🚀 MODO ADMIN ACTIVADO.");
-        document.getElementById('nav-admin').style.display = 'inline-block';
-        document.getElementById('adminLogin').remove();
-        loadAdminDashboard();
-    }).catch(() => alert("Acceso denegado."));
-}
-
-// --- GENERADOR DE PDF ---
 async function downloadPDF() {
     const certificado = document.getElementById('pdf-content');
     const contenedor = document.querySelector('.cert-scroll-container');
@@ -163,7 +108,7 @@ async function downloadPDF() {
     const cortina = document.createElement('div');
     cortina.innerHTML = `
         <div class="spinner" style="margin: 0 auto 20px auto; width: 50px; height: 50px; border-top-color: #d4af37;"></div>
-        <h3 style="color: #d4af37; font-family: 'Cinzel', serif; font-size: 1.2rem; margin-bottom: 10px;">Forjando Documento Oficial</h3>
+        <h3 style="color: #d4af37; font-family: 'Cinzel', serif; font-size: 1.2rem; margin-bottom: 10px;">Preparando tu certificado</h3>
         <p style="color: #fff; font-family: 'Montserrat', sans-serif; font-size: 0.9rem;">Compilando coordenadas astrométricas en alta resolución...</p>
     `;
     cortina.style.cssText = 'position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(2,4,10,0.95); backdrop-filter:blur(10px); z-index:99999; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px;';
@@ -222,7 +167,6 @@ function showSection(sectionId) {
     }
     if(sectionId === 'mystar') document.getElementById('link-mystar').classList.add('active-link');
     if(sectionId === 'ia-locator') document.getElementById('link-ia').classList.add('active-link');
-    if(sectionId === 'admin-panel' && document.getElementById('link-admin')) document.getElementById('link-admin').classList.add('active-link');
 }
 
 // --- SISTEMA VR / PARALLAX ---
@@ -273,6 +217,9 @@ function renderAmbientSky() {
 let checkoutPackage = "";
 let starNamePending = "";
 
+// Ponlo en true SOLO cuando Stripe pida dirección y teléfono en los enlaces de 40 € y 60 €
+const DIRECCION_EN_STRIPE = false;
+
 const STRIPE_LINKS = {
     'Estrella Digital': "https://buy.stripe.com/aFadR93lJeZz3Kv9zw14402",
     'Paquete Físico Premium': "https://buy.stripe.com/9B6fZhaOb2cN4Oz27414401",
@@ -284,53 +231,28 @@ function openPayment(packageName) {
     starNamePending = rawInput.replace(/[^\w\s\u00C0-\u024F]/gu, '').trim();
     
     if(starNamePending === "") { 
-        alert("Por favor, introduce el nombre oficial para la estrella."); 
+        pedirNombre();
         return; 
     }
     
     checkoutPackage = packageName;
+    medir('modal_abierto');
+    window.clarity?.('set', 'pack', packageName);
+    restaurarBotonPago();
     const legalCheckbox = document.getElementById('legalConsent');
     if (legalCheckbox) legalCheckbox.checked = false; 
 
     const formEnvio = document.getElementById('shipping-form');
-    formEnvio.style.display = (packageName.includes("Premium") || packageName.includes("VIP")) ? 'block' : 'none';
+    formEnvio.style.display = !DIRECCION_EN_STRIPE && (packageName.includes("Premium") || packageName.includes("VIP")) ? 'block' : 'none';
 
     document.getElementById('checkoutDesc').innerText = "Registro: " + packageName;
+    document.getElementById('btn-proceder-pago').onclick = () => procesarPagoStripe(packageName);
     document.getElementById('paymentModal').style.display = 'flex';
-
-    const oldAdminBtn = document.getElementById('admin-bypass-btn');
-    if (oldAdminBtn) oldAdminBtn.remove();
-
-    // MODO ADMIN: Registro gratuito
-    if (isAdminActive) {
-        const adminBtn = document.createElement('button');
-        adminBtn.id = 'admin-bypass-btn';
-        adminBtn.innerHTML = '<i class="fa-solid fa-bolt"></i> REGISTRO GRATUITO (ADMIN)';
-        adminBtn.style = "width:100%; background:#2ecc71; color:black; padding:15px; border:none; border-radius:8px; font-weight:bold; cursor:pointer; margin-bottom:20px; font-size:1rem; box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);";
-        
-        const btnStripe = document.getElementById('btn-proceder-pago');
-        btnStripe.parentNode.insertBefore(adminBtn, btnStripe);
-
-        adminBtn.onclick = async () => {
-            if(!document.getElementById('legalConsent').checked) {
-                alert("Debes marcar la casilla de términos para proceder con el registro interno.");
-                return;
-            }
-            if(confirm("¿Confirmar alta directa para '" + starNamePending + "'?")) {
-                guardarRegistroEnBD(null); 
-            }
-        };
-    }
-
-    // BOTÓN STRIPE: Asignamos el evento click
-    const btnStripe = document.getElementById('btn-proceder-pago');
-    if (btnStripe) {
-        btnStripe.onclick = () => procesarPagoStripe(packageName);
-    }
 }
 
 function procesarPagoStripe(packageName) {
     if(!document.getElementById('legalConsent').checked) {
+        medir('falta_aceptar_terminos');
         alert("Por favor, acepta los términos de venta.");
         return;
     }
@@ -343,6 +265,7 @@ function procesarPagoStripe(packageName) {
         const sName = document.getElementById('shipName').value.trim();
         const sAddress = document.getElementById('shipAddress').value.trim();
         if (!sName || !sAddress) {
+            medir('envio_incompleto');
             alert("Por favor, rellena los datos de envío completo.");
             return;
         }
@@ -365,7 +288,12 @@ function procesarPagoStripe(packageName) {
     localStorage.setItem('temp_nova_order', JSON.stringify(datosPedido));
 
     // Redirigimos al enlace de pago real de Stripe
-    window.location.href = STRIPE_LINKS[packageName];
+    const btn = document.getElementById('btn-proceder-pago');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Abriendo pago…';
+    medir('ir_a_stripe');
+    // Pequeña pausa para que el móvil pinte el aviso antes de salir
+    setTimeout(() => { window.location.href = STRIPE_LINKS[packageName]; }, 150);
 }
 
 
@@ -526,14 +454,14 @@ function getCardinalPoint(az) {
 async function triggerAILocator() {
     const input = document.getElementById('aiInput').value.toUpperCase().replace(/\s+/g, '');
     const outputArea = document.getElementById('aiOutput');
-    if(!input) { outputArea.innerHTML = '<span style="color: red;">> ERROR: Ingrese un código de folio.</span>'; return; }
-    outputArea.innerHTML = '<span class="ai-typing">> Obteniendo telemetría astrométrica...</span><br><span class="ai-typing">> Solicitando triangulación GPS al dispositivo...</span>';
+    if(!input) { outputArea.innerHTML = 'Escribe tu código NOVA.'; return; }
+    outputArea.innerHTML = 'Buscando tu estrella… Permite la ubicación para afinar.';
 
     if (navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(
             (position) => processTracking(input, position.coords.latitude, position.coords.longitude, outputArea),
             () => {
-                outputArea.innerHTML += '<br><span style="color: #ff9900;">> Ubicación denegada. Usando observatorio base (Lat: 40.41, Lon: -3.70)...</span>';
+                outputArea.innerHTML += '<br>Sin ubicación: usamos Madrid como referencia.';
                 processTracking(input, 40.4168, -3.7038, outputArea); 
             }
         );
@@ -548,56 +476,16 @@ async function processTracking(input, lat, lon, outputArea) {
             const raDeg = star.ra ? parseCoordToDeg(star.ra, true) : 0; 
             const decDeg = star.dec ? parseCoordToDeg(star.dec, false) : 0;
             const coords = getAltAz(lat, lon, raDeg, decDeg);
-            let visibilityStr = coords.alt > 0 ? `<span style="color: #00ff66;">Visible sobre el horizonte (${coords.alt}°)</span>` : `<span style="color: #ff3366;">Bajo el horizonte (${coords.alt}°)</span>`;
-            let cardinal = getCardinalPoint(coords.az);
-
-            outputArea.innerHTML = `
-                <div style="color: #00ff66; margin-bottom: 15px; font-size: 1.1em;">> [ ÉXITO ] SEÑAL TELEMÉTRICA FIJADA</div>
-                <div style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); margin-bottom: 15px;">
-                    <div style="margin-bottom: 5px;"><strong>Estrella Objetivo:</strong> <span style="color: #fff;">${star.name}</span></div>
-                    <div style="margin-bottom: 10px;"><strong>Observador Local:</strong> Lat ${lat.toFixed(2)}, Lon ${lon.toFixed(2)}</div>
-                    <div style="color: var(--gold-main);"><strong>Datos en Tiempo Real:</strong></div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 5px; margin-bottom: 15px;">
-                        <div>Elevación:<br><strong>${visibilityStr}</strong></div>
-                        <div>Azimut Brújula:<br><strong>${coords.az}° (${cardinal})</strong></div>
-                    </div>
-                    
-                    <div class="radar-compass">
-                        <div class="radar-needle" style="transform: translateX(-50%) rotate(${coords.az}deg);"></div>
-                    </div>
-                    
-                </div>
-                <div style="color: var(--accent-blue); margin-top: 15px; font-size: 0.9em;">
-                    <strong>> 🛰️ ASISTENTE DE AVISTAMIENTO:</strong><br> 
-                    ${coords.alt > 0 ? `Abre la brújula de tu móvil y apunta hacia el <strong>${cardinal} (${coords.az}°)</strong>.` : `Tu estrella se encuentra oculta bajo la Tierra en este momento debido a la rotación.`}
-                </div>
-            `;
-        } else { outputArea.innerHTML = '<span style="color: red;">> [ ERROR 404 ] Código no existe.</span>'; }
-    } catch (error) { outputArea.innerHTML = '<span style="color: red;">> [ ERROR FATAL ] Servidor no responde.</span>'; }
+            const cardinal = getCardinalPoint(coords.az);
+            outputArea.innerHTML = `<div class="result"><p>La estrella de</p><p class="big"></p>` + (coords.alt > 0
+                ? `<p>Ahora mismo, mira hacia el</p><p class="big">${cardinal}</p><p>a ${Math.round(coords.alt)}° sobre el horizonte (90° es justo encima de ti).</p><div class="radar-compass"><div class="radar-needle" style="transform: translateX(-50%) rotate(${coords.az}deg);"></div></div>`
+                : `<p>Ahora está bajo el horizonte. Vuelve a probar en unas horas.</p>`) + `</div>`;
+            outputArea.querySelector('.big').textContent = star.name;
+            medir('estrella_localizada');
+        } else { outputArea.innerHTML = 'No encontramos ese código. Revísalo y prueba otra vez.'; }
+    } catch (error) { outputArea.innerHTML = 'No hemos podido conectar. Inténtalo de nuevo.'; }
 }
 
-async function loadAdminDashboard() {
-    if(!isAdminActive) return;
-    showSection('admin-panel');
-    const tbody = document.getElementById('adminTableBody');
-    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding: 40px;"><div class="spinner" style="margin: 0 auto;"></div></td></tr>';
-    try {
-        const snapshot = await db.collection("estrellas").get();
-        let rows = '';
-        let docsArray = snapshot.docs.map(doc => doc.data()).reverse(); 
-        docsArray.forEach(data => {
-            let ship = data.shippingInfo ? `<strong style="color:#fff">${data.shippingInfo.name}</strong><br>${data.shippingInfo.city}` : "<span style='color: var(--text-muted);'>Digital</span>";
-            let priceTag = data.expectedAmount ? `<span style="color: #00ff66;">${data.expectedAmount} €</span>` : "-";
-            // Cambiado para mostrar el ID de Stripe en lugar de PayPal
-            let stripeTag = data.stripeTransactionId ? `<span style="font-family: monospace; font-size: 0.8rem; color: #aabfff;">${data.stripeTransactionId}</span>` : "-";
-            
-            rows += `<tr><td>${data.date}</td><td style="color: var(--accent-blue); font-weight: bold;">${data.id}</td><td><strong>${priceTag}</strong></td><td>${stripeTag}</td><td>${data.payerName || "S/N"}</td><td><strong>${data.name}</strong><br><span style="font-size:0.75rem; color:#888;">${data.pack}</span></td><td>${ship}</td></tr>`;
-        });
-        tbody.innerHTML = rows || '<tr><td colspan="7" style="text-align:center;">No hay ventas.</td></tr>';
-    } catch (e) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:red;">Error de BD.</td></tr>'; }
-}
-
-// --- FUNCIÓN MATEMÁTICA INTERNA PARA PARSEO DE COORDENADAS ---
 function parseCoordToDeg(coordStr, isRA) {
     if (!coordStr) return 0;
     const matches = coordStr.match(/[-+]?\d+(\.\d+)?/g);
@@ -637,6 +525,7 @@ window.addEventListener('DOMContentLoaded', async () => {
 
     // 2. Lógica de retorno exitoso tras pagar en Stripe
     if (pagoStatus && pagoStatus.startsWith('ok_')) {
+        medir('vuelta_pago_ok');
         
         // Forzamos que se muestre la pantalla de carga para que el cliente sepa que el pago ha ido bien y estamos procesando
         const overlay = document.getElementById('processingOverlay');
@@ -685,4 +574,52 @@ window.addEventListener('DOMContentLoaded', async () => {
             }
         }
     }
+});
+
+/* =========================================
+   MEDICIÓN (CLARITY) Y ARREGLOS DE CLICS
+========================================= */
+function medir(evento) {
+    window.clarity?.('event', evento);
+}
+
+// Lleva al campo del nombre en vez de mostrar una alerta
+function pedirNombre() {
+    medir('falta_nombre');
+    const input = document.getElementById('inputStarName');
+    input.placeholder = 'Escribe aquí el nombre de tu estrella';
+    input.style.outline = '2px solid #d4af37';
+    input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    input.focus({ preventScroll: true });
+    input.addEventListener('input', () => { input.style.outline = ''; }, { once: true });
+}
+
+function restaurarBotonPago() {
+    const btn = document.getElementById('btn-proceder-pago');
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-lock"></i> Proceder al Pago Seguro';
+}
+// Si vuelven atrás desde Stripe, el botón no se queda bloqueado
+window.addEventListener('pageshow', restaurarBotonPago);
+
+window.addEventListener('DOMContentLoaded', () => {
+    // Tocar cualquier parte de la tarjeta equivale a tocar su botón
+    document.querySelectorAll('.pack-card').forEach(card => {
+        card.style.cursor = 'pointer';
+        card.addEventListener('click', e => {
+            if (!e.target.closest('button, a, input, label')) {
+                card.querySelector('button').click();
+            }
+        });
+    });
+
+    // La foto principal lleva a personalizar la estrella
+    const foto = document.querySelector('.hero-image');
+    if (foto) {
+        foto.style.cursor = 'pointer';
+        foto.addEventListener('click', () => { medir('clic_foto_principal'); ejecutarRegistro(); });
+    }
+
+    document.querySelector('.hero-section .cta-button')
+        ?.addEventListener('click', () => medir('clic_personalizar'));
 });
