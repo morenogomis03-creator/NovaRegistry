@@ -400,7 +400,7 @@ async function loadMyStar() {
         const docRef = await db.collection("estrellas").doc(input).get();
 
         if (docRef.exists) {
-            const star = docRef.data();
+            const star = typeof estrellaReal === 'function' ? estrellaReal(docRef.data()) : docRef.data();
             
             showSection('mystar'); 
             document.getElementById('loginStar').style.display = 'none';
@@ -474,7 +474,7 @@ async function processTracking(input, lat, lon, outputArea) {
     try {
         const docRef = await db.collection("estrellas").doc(input).get();
         if (docRef.exists) {
-            const star = docRef.data();
+            const star = typeof estrellaReal === 'function' ? estrellaReal(docRef.data()) : docRef.data();
             const raDeg = star.ra ? parseCoordToDeg(star.ra, true) : 0; 
             const decDeg = star.dec ? parseCoordToDeg(star.dec, false) : 0;
             const coords = getAltAz(lat, lon, raDeg, decDeg);

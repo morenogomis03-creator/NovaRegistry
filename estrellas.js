@@ -16,7 +16,19 @@ const ESTRELLAS = [
 const LINEAS = [[95689,95418],[95689,106591],[106591,112185],[112185,116656],[432,3712],[3712,5394],[5394,8538],[8538,11415]];
 
 function elegirEstrella() {
-    const [hd, ra, dec, mag, al, clase] = ESTRELLAS[Math.floor(Math.random() * ESTRELLAS.length)];
+    return datosEstrella(Math.floor(Math.random() * ESTRELLAS.length));
+}
+
+// Estrellas vendidas antes (coordenadas al azar): a cada código le toca siempre la misma estrella real.
+// No cambia nada en la base de datos, solo lo que se muestra.
+function estrellaReal(star) {
+    if (ESTRELLAS.some(e => e[1] === star.ra && e[2] === star.dec)) return star;
+    const n = [...String(star.id)].reduce((t, c) => (t * 31 + c.charCodeAt(0)) % 100003, 0);
+    return { ...star, ...datosEstrella(n % ESTRELLAS.length) };
+}
+
+function datosEstrella(i) {
+    const [hd, ra, dec, mag, al, clase] = ESTRELLAS[i];
     const temps = { B: 15000, A: 8500, F: 7000, G: 5000, K: 4400, M: 3800 };
     const lum = Math.pow(10, (4.83 - (mag - 5 * Math.log10(al / 32.6))) / 2.5);
     return { official: "HD " + hd, ra, dec, distance: al + " A.L.", spectral: clase,
