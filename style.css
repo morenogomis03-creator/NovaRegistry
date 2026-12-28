@@ -599,3 +599,8 @@
 .barcode-box, #certBarcode {
     display: none !important;
 }
+
+.cielo { display: block; width: 100%; max-width: 340px; margin: 16px auto 0; }
+.cielo .pulso { transform-box: fill-box; transform-origin: center; animation: pulso 1.8s ease-out infinite; }
+@keyframes pulso { from { transform: scale(.5); opacity: 1; } to { transform: scale(1.9); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cielo .pulso { animation: none; } }

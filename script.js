@@ -349,6 +349,7 @@ async function guardarRegistroEnBD(pedidoStripe, stripeTransactionId = null) {
             temp: (Math.floor(Math.random() * 5000) + 5000) + " K",
             appMag: (Math.random() * 5 + 1).toFixed(2),
             lum: Math.floor(Math.random() * 100) + " Soles",
+            ...(typeof elegirEstrella === 'function' ? elegirEstrella() : {}), // datos de una estrella real (sustituye a los aleatorios)
             lore: loreSeleccionado,
             timestamp: firebase.firestore.FieldValue.serverTimestamp(),
             shippingInfo: finalEnvio
@@ -479,7 +480,7 @@ async function processTracking(input, lat, lon, outputArea) {
             const coords = getAltAz(lat, lon, raDeg, decDeg);
             const cardinal = getCardinalPoint(coords.az);
             outputArea.innerHTML = `<div class="result"><p>La estrella de</p><p class="big"></p>` + (coords.alt > 0
-                ? `<p>Ahora mismo, mira hacia el</p><p class="big">${cardinal}</p><p>a ${Math.round(coords.alt)}° sobre el horizonte (90° es justo encima de ti).</p><div class="radar-compass"><div class="radar-needle" style="transform: translateX(-50%) rotate(${coords.az}deg);"></div></div>`
+                ? `<p>Ahora mismo, mira hacia el</p><p class="big">${cardinal}</p><p>a ${Math.round(coords.alt)}° sobre el horizonte (90° es justo encima de ti).</p>${typeof dibujarCielo === 'function' ? dibujarCielo(lat, lon, coords) + botonVisor(lat, lon, raDeg, decDeg) : ''}`
                 : `<p>Ahora está bajo el horizonte. Vuelve a probar en unas horas.</p>`) + `</div>`;
             outputArea.querySelector('.big').textContent = star.name;
             medir('estrella_localizada');
